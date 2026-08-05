@@ -1,0 +1,13 @@
+@model List<wbds.Models.Laboratorio>
+@{
+    ViewBag.Title = "Laboratorios";
+}
+
+<h2>Laboratorios</h2>
+<div class="mb-2">
+    <a class="btn btn-sm btn-success load-view" data-url="/Laboratorios/Create" href="#">Nuevo Laboratorio</a>
+    <a class="btn btn-sm btn-secondary load-view" data-url="/Laboratorios/Inactivos" href="#">Ver Inactivos</a>
+</div>
+<div id="laboratoriosContent">
+    @Html.Partial("_LaboratoriosList", Model)
+</div>

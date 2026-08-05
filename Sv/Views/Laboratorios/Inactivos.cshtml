@@ -1,0 +1,23 @@
+@model List<wbds.Models.Laboratorio>
+@{
+    ViewBag.Title = "Laboratorios Inactivos";
+}
+
+<h2>Laboratorios Inactivos</h2>
+<table class="table">
+    <thead><tr><th>Cod</th><th>Nombre</th><th>Acciones</th></tr></thead>
+    <tbody>
+        @foreach(var l in Model){
+            <tr>
+                <td>@l.CODL</td>
+                <td>@l.NOML</td>
+                <td>
+                    <form method="post" action="/Laboratorios/Reactivar">
+                        <input type="hidden" name="id" value="@l.CODL" />
+                        <button class="btn btn-sm btn-success" type="submit">Reactivar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

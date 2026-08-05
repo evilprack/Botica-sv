@@ -1,0 +1,22 @@
+@model wbds.Models.Usuario
+@{
+    ViewBag.Title = "Editar Usuario";
+}
+
+<h2>Editar Usuario</h2>
+<form method="post" action="/Usuarios/Edit">
+    <input type="hidden" name="CodU" value="@Model.CodU" />
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input class="form-control" name="NomU" value="@Model.NomU" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input class="form-control" name="PassU" value="@Model.PassU" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Rol</label>
+        <select asp-for="IdRol" asp-items="ViewBag.Roles" class="form-select"></select>
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>

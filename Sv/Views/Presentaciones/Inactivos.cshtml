@@ -1,0 +1,23 @@
+@model List<wbds.Models.Presentacion>
+@{
+    ViewBag.Title = "Presentaciones Inactivas";
+}
+
+<h2>Presentaciones Inactivas</h2>
+<table class="table">
+    <thead><tr><th>Cod</th><th>Descripción</th><th>Acciones</th></tr></thead>
+    <tbody>
+        @foreach(var p in Model){
+            <tr>
+                <td>@p.CODP</td>
+                <td>@p.DESP</td>
+                <td>
+                    <form method="post" action="/Presentaciones/Reactivar">
+                        <input type="hidden" name="id" value="@p.CODP" />
+                        <button class="btn btn-sm btn-success" type="submit">Reactivar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

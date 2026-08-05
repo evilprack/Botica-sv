@@ -1,0 +1,9 @@
+@model List<wbds.Models.Usuario>
+@{
+    ViewBag.Title = "Usuarios";
+}
+
+<h2>Usuarios</h2>
+<div id="usuariosContent">
+    @Html.Partial("_UsuariosList", Model)
+</div>

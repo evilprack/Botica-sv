@@ -1,0 +1,21 @@
+@model wbds.Models.Medicamento
+@{
+    ViewBag.Title = "Nuevo Medicamento";
+}
+
+<h2>Nuevo Medicamento</h2>
+<form method="post" action="/Medicamentos/Create">
+    <div class="mb-3">
+        <label class="form-label">Código</label>
+        <input class="form-control" name="CODM" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <input class="form-control" name="DESM" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" name="FECHA" />
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>

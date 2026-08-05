@@ -1,0 +1,24 @@
+@model List<wbds.Models.Usuario>
+<table class="table table-sm">
+    <thead>
+        <tr><th>Cod</th><th>Nombre</th><th>Rol</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        @foreach(var u in Model)
+        {
+            <tr>
+                <td>@u.CodU</td>
+                <td>@u.NomU</td>
+                <td>@u.NombreRol</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" href="/Usuarios/Edit?id=@u.CodU">Editar</a>
+                    <form style="display:inline" method="post" action="/Usuarios/Delete">
+                        <input type="hidden" name="id" value="@u.CodU" />
+                        <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('¿Eliminar usuario?')">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p><a class="btn btn-primary" href="/Usuarios/Create">Crear Usuario</a></p>

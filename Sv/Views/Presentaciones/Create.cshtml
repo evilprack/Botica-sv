@@ -1,0 +1,17 @@
+@model wbds.Models.Presentacion
+@{
+    ViewBag.Title = "Nueva Presentación";
+}
+
+<h2>Nueva Presentación</h2>
+<form method="post" action="/Presentaciones/Create">
+    <div class="mb-3">
+        <label class="form-label">Código</label>
+        <input class="form-control" name="CODP" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <input class="form-control" name="DESP" />
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>

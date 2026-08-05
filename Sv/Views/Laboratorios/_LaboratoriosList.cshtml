@@ -1,0 +1,16 @@
+@model List<wbds.Models.Laboratorio>
+<table class="table table-sm">
+    <thead>
+        <tr><th>Cod</th><th>Nombre</th><th>Estado</th></tr>
+    </thead>
+    <tbody>
+        @foreach(var l in Model)
+        {
+            <tr>
+                <td>@l.CODL</td>
+                <td>@l.NOML</td>
+                <td>@(l.Estado ? "Activo" : "Inactivo")</td>
+            </tr>
+        }
+    </tbody>
+</table>

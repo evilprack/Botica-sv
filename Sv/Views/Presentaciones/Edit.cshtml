@@ -1,0 +1,14 @@
+@model wbds.Models.Presentacion
+@{
+    ViewBag.Title = "Editar Presentación";
+}
+
+<h2>Editar Presentación</h2>
+<form method="post" action="/Presentaciones/Edit">
+    <input type="hidden" name="CODP" value="@Model.CODP" />
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <input class="form-control" name="DESP" value="@Model.DESP" />
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>

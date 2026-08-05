@@ -1,0 +1,17 @@
+@model wbds.Models.Laboratorio
+@{
+    ViewBag.Title = "Crear Laboratorio";
+}
+
+<h2>Crear Laboratorio</h2>
+<form method="post" action="/Laboratorios/Create">
+    <div class="mb-3">
+        <label class="form-label">Código</label>
+        <input class="form-control" name="CODL" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input class="form-control" name="NOML" />
+    </div>
+    <button class="btn btn-primary">Crear</button>
+</form>

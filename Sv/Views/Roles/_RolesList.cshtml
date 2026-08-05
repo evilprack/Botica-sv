@@ -1,0 +1,20 @@
+@model List<wbds.Models.Rol>
+<table class="table">
+    <thead><tr><th>Id</th><th>Nombre</th><th>Acciones</th></tr></thead>
+    <tbody>
+        @foreach(var r in Model)
+        {
+            <tr>
+                <td>@r.IdRol</td>
+                <td>@r.NombreRol</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="/Roles/Edit?id=@r.IdRol">Editar</a>
+                    <form method="post" action="/Roles/Delete" style="display:inline">
+                        <input type="hidden" name="id" value="@r.IdRol" />
+                        <button class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

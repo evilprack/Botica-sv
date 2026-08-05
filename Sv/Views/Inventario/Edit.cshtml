@@ -1,0 +1,38 @@
+@model wbds.Models.DetalleMedicamento
+@{
+    ViewBag.Title = "Editar Detalle";
+}
+
+<h2>Editar Detalle/Inventario</h2>
+<form method="post" action="/Inventario/Edit">
+    <input type="hidden" name="ID" value="@Model.ID" />
+    <div class="mb-3">
+        <label class="form-label">Medicamento</label>
+        <select asp-for="CODM" asp-items="ViewBag.Medicamentos" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Presentación</label>
+        <select asp-for="CODP" asp-items="ViewBag.Presentaciones" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Laboratorio</label>
+        <select asp-for="CODL" asp-items="ViewBag.Laboratorios" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <select asp-for="CodU" asp-items="ViewBag.Usuarios" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Cantidad</label>
+        <input class="form-control" name="Cant" value="@Model.Cant" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Precio Compra</label>
+        <input class="form-control" name="PCompra" value="@Model.PCompra" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Precio Venta</label>
+        <input class="form-control" name="PVenta" value="@Model.PVenta" />
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>

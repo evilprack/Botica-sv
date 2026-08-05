@@ -1,0 +1,18 @@
+@model wbds.Models.Medicamento
+@{
+    ViewBag.Title = "Editar Medicamento";
+}
+
+<h2>Editar Medicamento</h2>
+<form method="post" action="/Medicamentos/Edit">
+    <input type="hidden" name="CODM" value="@Model.CODM" />
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <input class="form-control" name="DESM" value="@Model.DESM" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" name="FECHA" value="@(Model.FECHA.HasValue ? Model.FECHA.Value.ToString("yyyy-MM-dd") : String.Empty)" />
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>

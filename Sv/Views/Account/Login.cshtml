@@ -1,0 +1,23 @@
+@{
+    Layout = null; // Mostrar login fuera del layout principal para evitar que el sidebar aparezca en la página de login
+    ViewBag.Title = "Login";
+}
+
+<h2>Login</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="post" action="/Account/Login">
+    <div class="mb-3">
+        <label for="NomU" class="form-label">Usuario</label>
+        <input type="text" class="form-control" id="NomU" name="NomU" />
+    </div>
+    <div class="mb-3">
+        <label for="PassU" class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="PassU" name="PassU" />
+    </div>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+</form>

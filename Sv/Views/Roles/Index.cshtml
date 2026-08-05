@@ -1,0 +1,13 @@
+@model List<wbds.Models.Rol>
+@{
+    ViewBag.Title = "Roles";
+}
+
+<h2>Roles</h2>
+<div class="mb-2">
+    <a class="btn btn-sm btn-success load-view" data-url="/Roles/Create" href="#">Nuevo Rol</a>
+    <a class="btn btn-sm btn-secondary load-view" data-url="/Roles/Inactivos" href="#">Ver Inactivos</a>
+</div>
+<div id="rolesContent">
+    @Html.Partial("_RolesList", Model)
+</div>

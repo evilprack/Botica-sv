@@ -1,0 +1,25 @@
+@model List<wbds.Models.DetalleMedicamento>
+<table class="table">
+    <thead><tr><th>ID</th><th>Medicamento</th><th>Presentacion</th><th>Laboratorio</th><th>Usuario</th><th>Cant</th><th>PCompra</th><th>PVenta</th><th>Acciones</th></tr></thead>
+    <tbody>
+        @foreach(var d in Model){
+            <tr>
+                <td>@d.ID</td>
+                <td>@d.CODM</td>
+                <td>@d.CODP</td>
+                <td>@d.CODL</td>
+                <td>@d.CodU</td>
+                <td>@d.Cant</td>
+                <td>@d.PCompra</td>
+                <td>@d.PVenta</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="/Inventario/Edit?id=@d.ID">Editar</a>
+                    <form method="post" action="/Inventario/Delete" style="display:inline">
+                        <input type="hidden" name="id" value="@d.ID" />
+                        <button class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

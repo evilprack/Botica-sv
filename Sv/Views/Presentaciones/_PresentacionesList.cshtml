@@ -1,0 +1,19 @@
+@model List<wbds.Models.Presentacion>
+<table class="table">
+    <thead><tr><th>Codigo</th><th>Descripcion</th><th>Acciones</th></tr></thead>
+    <tbody>
+        @foreach(var p in Model){
+            <tr>
+                <td>@p.CODP</td>
+                <td>@p.DESP</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="/Presentaciones/Edit?id=@p.CODP">Editar</a>
+                    <form method="post" action="/Presentaciones/Delete" style="display:inline">
+                        <input type="hidden" name="id" value="@p.CODP" />
+                        <button class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

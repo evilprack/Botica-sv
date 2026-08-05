@@ -1,0 +1,20 @@
+@model List<wbds.Models.Medicamento>
+<table class="table">
+    <thead><tr><th>Codigo</th><th>Descripcion</th><th>Fecha</th><th>Acciones</th></tr></thead>
+    <tbody>
+        @foreach(var m in Model){
+            <tr>
+                <td>@m.CODM</td>
+                <td>@m.DESM</td>
+                <td>@(m.FECHA.HasValue ? m.FECHA.Value.ToString("yyyy-MM-dd") : "")</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="/Medicamentos/Edit?id=@m.CODM">Editar</a>
+                    <form method="post" action="/Medicamentos/Delete" style="display:inline">
+                        <input type="hidden" name="id" value="@m.CODM" />
+                        <button class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

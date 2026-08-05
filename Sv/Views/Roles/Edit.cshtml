@@ -1,0 +1,14 @@
+@model wbds.Models.Rol
+@{
+    ViewBag.Title = "Editar Rol";
+}
+
+<h2>Editar Rol</h2>
+<form method="post" action="/Roles/Edit">
+    <input type="hidden" name="IdRol" value="@Model.IdRol" />
+    <div class="mb-3">
+        <label class="form-label">Nombre Rol</label>
+        <input class="form-control" name="NombreRol" value="@Model.NombreRol" />
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>
